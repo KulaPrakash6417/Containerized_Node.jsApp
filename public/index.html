@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node App</title>
+</head>
+<body>
+    <h1>Node.js CPU & Memory Intensive Tasks</h1>
+    <button onclick="runCpuIntensiveTask()">Run CPU Intensive Task</button>
+    <button onclick="runMemoryIntensiveTask()">Run Memory Intensive Task</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function runCpuIntensiveTask() {
+            const response = await fetch('/cpu-intensive');
+            const result = await response.text();
+            document.getElementById('result').innerText = result;
+        }
+
+        async function runMemoryIntensiveTask() {
+            const response = await fetch('/memory-intensive');
+            const result = await response.text();
+            document.getElementById('result').innerText = result;
+        }
+    </script>
+</body>
+</html>
